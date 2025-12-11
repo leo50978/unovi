@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNOVI - Université de la Nouvelle Vision Internationale</title>
+    
+    <!-- CDN Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CDN Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- CDN Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- CDN Anime.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    
+    <!-- Configuration Tailwind personnalisée -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'unovi-blue': '#003366',
+                        'unovi-gold': '#D4AF37',
+                        'unovi-light': '#F8F9FA',
+                        'unovi-dark': '#212529',
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif'],
+                        'serif': ['Playfair Display', 'serif'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.8s ease-in-out',
+                        'slide-up': 'slideUp 0.6s ease-out',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Styles CSS personnalisés */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        .splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #003366 0%, #00509E 100%);
+        }
+        
+        .menu-hidden {
+            transform: translateX(100%);
+        }
+        
+        .menu-visible {
+            transform: translateX(0);
+        }
+        
+        /* Animation pour les sections */
+        .section-animate {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        
+        .section-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Effets de survol pour les cartes */
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="font-sans text-unovi-dark bg-unovi-light">
+    
+    <!-- Splash Screen -->
+    <div id="splashScreen" class="splash-screen">
+        <div class="text-center text-white px-4">
+            <!-- Logo placeholder avec style universitaire -->
+            <div class="mb-6 flex justify-center">
+                <div class="w-24 h-24 rounded-full bg-white flex items-center justify-center shadow-xl">
+                    <div class="text-unovi-blue text-center">
+                       <img src="logounovi.png" alt="Welcome" class="full-img">  
+                    </div>
+                </div>
+            </div>
+            
+            <h1 class="text-3xl md:text-4xl font-serif font-bold mb-4 animate-fade-in">UNOVI</h1>
+            <p class="text-xl mb-6 opacity-90">Université de la Nouvelle Vision Internationale</p>
+            <div class="w-24 h-1 bg-unovi-gold mx-auto mb-6"></div>
+            <p class="text-lg max-w-md mx-auto opacity-80">Former des professionnels compétents et responsables pour le développement du pays</p>
+            <div class="mt-8">
+                <div class="inline-block w-8 h-8 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Site principal (initialement caché) -->
+    <div id="mainSite" class="hidden">
+        
+        <!-- Header / Navigation -->
+        <header class="sticky top-0 z-50 bg-white shadow-sm">
+            <div class="container mx-auto px-4 py-4">
+                <div class="flex justify-between items-center">
+                    <!-- Logo -->
+                    <div class="flex items-center space-x-2">
+                        <div class="w-10 h-10 rounded-full  flex items-center justify-center">
+                       <img src="logounovi.png" alt="Welcome" class="full-img">  
+                        </div>
+                        <div>
+                            <h1 class="text-xl font-bold text-unovi-blue">UNOVI</h1>
+                            <p class="text-xs text-gray-600">Nouvelle Vision Internationale</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Menu desktop -->
+                    <nav class="hidden md:flex space-x-8">
+                        <a href="#accueil" class="text-unovi-blue font-medium hover:text-unovi-gold transition-colors">Accueil</a>
+                        <a href="#mission" class="text-gray-700 font-medium hover:text-unovi-gold transition-colors">Mission</a>
+                        <a href="#formations" class="text-gray-700 font-medium hover:text-unovi-gold transition-colors">Formations</a>
+                        <a href="#objectifs" class="text-gray-700 font-medium hover:text-unovi-gold transition-colors">Objectifs</a>
+                        <a href="#cibles" class="text-gray-700 font-medium hover:text-unovi-gold transition-colors">Public cible</a>
+                        <a href="#contact" class="text-gray-700 font-medium hover:text-unovi-gold transition-colors">Contact</a>
+                    </nav>
+                    
+                    <!-- CTA desktop -->
+                    <div class="hidden md:block">
+                        <a href="#contact" class="bg-unovi-blue text-white px-6 py-2 rounded-lg font-medium hover:bg-opacity-90 transition-colors shadow-sm">Postuler maintenant</a>
+                    </div>
+                    
+                    <!-- Bouton menu mobile -->
+                    <button id="menuToggle" class="md:hidden text-unovi-blue text-2xl">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Menu mobile -->
+            <div id="mobileMenu" class="absolute top-full left-0 w-full bg-white shadow-lg menu-hidden md:hidden transition-transform duration-300">
+                <div class="flex flex-col py-4 px-4 space-y-4">
+                    <a href="#accueil" class="text-unovi-blue font-medium py-2 border-b border-gray-100">Accueil</a>
+                    <a href="#mission" class="text-gray-700 font-medium py-2 border-b border-gray-100">Mission</a>
+                    <a href="#formations" class="text-gray-700 font-medium py-2 border-b border-gray-100">Formations</a>
+                    <a href="#objectifs" class="text-gray-700 font-medium py-2 border-b border-gray-100">Objectifs</a>
+                    <a href="#cibles" class="text-gray-700 font-medium py-2 border-b border-gray-100">Public cible</a>
+                    <a href="#contact" class="text-gray-700 font-medium py-2">Contact</a>
+                    <div class="pt-4">
+                        <a href="#contact" class="block w-full text-center bg-unovi-blue text-white px-6 py-3 rounded-lg font-medium hover:bg-opacity-90 transition-colors shadow-sm">Postuler maintenant</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Section Hero / Accueil -->
+        <section id="accueil" class="py-12 md:py-20 bg-gradient-to-r from-unovi-blue to-unovi-blue/90 text-white">
+            <div class="container mx-auto px-4">
+                <div class="flex flex-col md:flex-row items-center">
+                    <div class="md:w-1/2 mb-10 md:mb-0 section-animate">
+                        <h2 class="text-4xl md:text-5xl font-serif font-bold mb-6">Former l'élite de demain</h2>
+                        <p class="text-xl mb-8 opacity-90">L'Université de la Nouvelle Vision Internationale (UNOVI) s'engage à former des professionnels compétents, responsables et innovants, capables d'apporter des solutions durables pour le développement du pays.</p>
+                        <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                            <a href="#formations" class="bg-unovi-gold text-unovi-blue px-8 py-3 rounded-lg font-bold text-center hover:bg-opacity-90 transition-colors shadow-lg">Découvrir nos formations</a>
+                            <a href="#contact" class="bg-transparent border-2 border-white text-white px-8 py-3 rounded-lg font-bold text-center hover:bg-white hover:text-unovi-blue transition-colors">Nous contacter</a>
+                        </div>
+                    </div>
+                    <div class="md:w-1/2 flex justify-center section-animate">
+                        <div class="relative">
+                            <!-- Image placeholder avec style universitaire -->
+                            <div class="w-full h-64 md:h-80 rounded-2xl bg-gradient-to-br from-white/10 to-white/5 flex items-center justify-center shadow-2xl overflow-hidden">
+                              <img src="image2.jpeg" alt="Welcome" class="full-img">  
+                        </div> 
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section Mission -->
+        <section id="mission" class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12 section-animate">
+                    <h2 class="text-3xl md:text-4xl font-serif font-bold text-unovi-blue mb-4">Notre Mission</h2>
+                    <div class="w-24 h-1 bg-unovi-gold mx-auto mb-6"></div>
+                    <p class="text-xl text-gray-700 max-w-3xl mx-auto">Former des professionnels compétents, responsables et capables d'apporter des solutions pour le développement du pays.</p>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-unovi-light p-8 rounded-2xl shadow-sm card-hover section-animate">
+                        <div class="w-16 h-16 bg-unovi-blue/10 rounded-full flex items-center justify-center mb-6">
+                            <i class="fas fa-user-graduate text-2xl text-unovi-blue"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-unovi-blue mb-4">Excellence académique</h3>
+                        <p class="text-gray-700">Nous offrons un enseignement de qualité supérieure, adapté aux défis du monde contemporain, avec un corps professoral d'excellence.</p>
+                    </div>
+                    
+                    <div class="bg-unovi-light p-8 rounded-2xl shadow-sm card-hover section-animate">
+                        <div class="w-16 h-16 bg-unovi-blue/10 rounded-full flex items-center justify-center mb-6">
+                            <i class="fas fa-hands-helping text-2xl text-unovi-blue"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-unovi-blue mb-4">Responsabilité sociale</h3>
+                        <p class="text-gray-700">Nous formons des citoyens responsables, engagés dans le développement de leur communauté et de leur pays.</p>
+                    </div>
+                    
+                    <div class="bg-unovi-light p-8 rounded-2xl shadow-sm card-hover section-animate">
+                        <div class="w-16 h-16 bg-unovi-blue/10 rounded-full flex items-center justify-center mb-6">
+                            <i class="fas fa-lightbulb text-2xl text-unovi-blue"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-unovi-blue mb-4">Innovation continue</h3>
+                        <p class="text-gray-700">Nous encourageons la créativité et l'innovation, préparant nos étudiants à être des acteurs du changement.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section Objectifs -->
+        <section id="objectifs" class="py-16 bg-gradient-to-br from-unovi-light to-white">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12 section-animate">
+                    <h2 class="text-3xl md:text-4xl font-serif font-bold text-unovi-blue mb-4">Nos Objectifs</h2>
+                    <div class="w-24 h-1 bg-unovi-gold mx-auto mb-6"></div>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-white p-6 rounded-xl shadow-md card-hover section-animate">
+                        <div class="text-center">
+                            <div class="w-12 h-12 bg-unovi-gold/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-medal text-unovi-gold"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-unovi-blue mb-3">Formation de qualité</h3>
+                            <p class="text-gray-700">Offrir une éducation supérieure répondant aux standards internationaux.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-xl shadow-md card-hover section-animate">
+                        <div class="text-center">
+                            <div class="w-12 h-12 bg-unovi-gold/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-tools text-unovi-gold"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-unovi-blue mb-3">Compétences pratiques</h3>
+                            <p class="text-gray-700">Développer les compétences techniques et le leadership chez nos étudiants.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-xl shadow-md card-hover section-animate">
+                        <div class="text-center">
+                            <div class="w-12 h-12 bg-unovi-gold/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-search text-unovi-gold"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-unovi-blue mb-3">Recherche & Innovation</h3>
+                            <p class="text-gray-700">Promouvoir la recherche scientifique et l'innovation technologique.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-xl shadow-md card-hover section-animate">
+                        <div class="text-center">
+                            <div class="w-12 h-12 bg-unovi-gold/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-briefcase text-unovi-gold"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-unovi-blue mb-3">Insertion professionnelle</h3>
+                            <p class="text-gray-700">Préparer les étudiants aux exigences du marché du travail actuel.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section Public cible -->
+        <section id="cibles" class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12 section-animate">
+                    <h2 class="text-3xl md:text-4xl font-serif font-bold text-unovi-blue mb-4">Notre Public Cible</h2>
+                    <div class="w-24 h-1 bg-unovi-gold mx-auto mb-6"></div>
+                    <p class="text-xl text-gray-700 max-w-3xl mx-auto">L'UNOVI accueille différents profils d'étudiants motivés à contribuer au développement du pays.</p>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="border border-gray-200 rounded-2xl overflow-hidden shadow-lg card-hover section-animate">
+                        <div class="bg-unovi-blue text-white p-6">
+                            <h3 class="text-2xl font-bold">Jeunes bacheliers</h3>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-gray-700 mb-4">Étudiants fraîchement diplômés du secondaire cherchant une formation supérieure de qualité pour bâtir leur avenir professionnel.</p>
+                            <ul class="space-y-2">
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-unovi-gold mt-1 mr-2"></i>
+                                    <span>Formation initiale complète</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-unovi-gold mt-1 mr-2"></i>
+                                    <span>Encadrement personnalisé</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-unovi-gold mt-1 mr-2"></i>
+                                    <span>Orientation professionnelle</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="border border-gray-200 rounded-2xl overflow-hidden shadow-lg card-hover section-animate">
+                        <div class="bg-unovi-blue text-white p-6">
+                            <h3 class="text-2xl font-bold">Professionnels en perfectionnement</h3>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-gray-700 mb-4">Travailleurs souhaitant actualiser leurs compétences ou se réorienter pour faire face aux évolutions du marché.</p>
+                            <ul class="space-y-2">
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-unovi-gold mt-1 mr-2"></i>
+                                    <span>Formations continues</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-unovi-gold mt-1 mr-2"></i>
+                                    <span>Horaires flexibles</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-unovi-gold mt-1 mr-2"></i>
+                                    <span>Valorisation de l'expérience</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="border border-gray-200 rounded-2xl overflow-hidden shadow-lg card-hover section-animate">
+                        <div class="bg-unovi-blue text-white p-6">
+                            <h3 class="text-2xl font-bold">Jeunes leaders et innovateurs</h3>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-gray-700 mb-4">Étudiants ambitieux et créatifs désireux de développer des projets innovants et d'exercer un leadership positif.</p>
+                            <ul class="space-y-2">
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-unovi-gold mt-1 mr-2"></i>
+                                    <span>Programmes d'innovation</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-unovi-gold mt-1 mr-2"></i>
+                                    <span>Incubateur de projets</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check text-unovi-gold mt-1 mr-2"></i>
+                                    <span>Formation au leadership</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section Formations -->
+        <section id="formations" class="py-16 bg-gradient-to-r from-unovi-blue/5 to-unovi-blue/10">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12 section-animate">
+                    <h2 class="text-3xl md:text-4xl font-serif font-bold text-unovi-blue mb-4">Nos Formations</h2>
+                    <div class="w-24 h-1 bg-unovi-gold mx-auto mb-6"></div>
+                    <p class="text-xl text-gray-700 max-w-3xl mx-auto">Découvrez nos programmes académiques conçus pour répondre aux besoins du marché et aux aspirations de nos étudiants.</p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Formation 1 -->
+                    <div class="bg-white rounded-2xl shadow-lg overflow-hidden card-hover section-animate">
+                        <div class="h-48 bg-gradient-to-r from-unovi-blue to-unovi-blue/80 flex items-center justify-center">
+                            <i class="fas fa-laptop-code text-white text-5xl"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-2xl font-bold text-unovi-blue mb-3">Sciences Informatiques</h3>
+                            <p class="text-gray-700 mb-4">Formation complète en développement logiciel, cybersécurité et intelligence artificielle.</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-unovi-gold font-bold">Licence & Master</span>
+                                <a href="#contact" class="text-unovi-blue font-medium hover:text-unovi-gold transition-colors">En savoir plus →</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Formation 2 -->
+                    <div class="bg-white rounded-2xl shadow-lg overflow-hidden card-hover section-animate">
+                        <div class="h-48 bg-gradient-to-r from-unovi-blue to-unovi-blue/80 flex items-center justify-center">
+                            <i class="fas fa-chart-line text-white text-5xl"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-2xl font-bold text-unovi-blue mb-3">Gestion & Administration</h3>
+                            <p class="text-gray-700 mb-4">Programmes en management, comptabilité, marketing et entrepreneurship.</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-unovi-gold font-bold">Licence & Master</span>
+                                <a href="#contact" class="text-unovi-blue font-medium hover:text-unovi-gold transition-colors">En savoir plus →</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Formation 3 -->
+                    <div class="bg-white rounded-2xl shadow-lg overflow-hidden card-hover section-animate">
+                        <div class="h-48 bg-gradient-to-r from-unovi-blue to-unovi-blue/80 flex items-center justify-center">
+                            <i class="fas fa-balance-scale text-white text-5xl"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-2xl font-bold text-unovi-blue mb-3">Droit & Sciences Politiques</h3>
+                            <p class="text-gray-700 mb-4">Formation en droit des affaires, droit international et gouvernance.</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-unovi-gold font-bold">Licence & Master</span>
+                                <a href="#contact" class="text-unovi-blue font-medium hover:text-unovi-gold transition-colors">En savoir plus →</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-12">
+                    <a href="#contact" class="inline-block bg-unovi-blue text-white px-8 py-3 rounded-lg font-bold hover:bg-opacity-90 transition-colors shadow-lg">Voir toutes nos formations</a>
+                </div>
+            </div>
+        </section>
+        <!-- Galerie Section -->
+<section id="galerie" class="section-padding bg-white">
+    <div class="container mx-auto px-4">
+        <div class="text-center max-w-3xl mx-auto mb-12 fade-in">
+            <span class="inline-block bg-blue-100 text-blue-700 px-4 py-1 rounded-full text-sm font-medium mb-4">Nos réalisations</span>
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">Galerie des réalisations</h2>
+            <p class="text-lg text-gray-600">Découvrez les moments forts, les projets étudiants et la vie sur le campus de l'IFEPT HAITI.</p>
+        </div>
+        
+        <!-- Galerie principale (6 images visibles) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-10">
+            <!-- Image 1 -->
+            <div class="gallery-item group relative overflow-hidden rounded-xl shadow-lg card-hover fade-in">
+                <div class="h-64 w-full">
+                    <img src="image1.jpeg" alt="Cérémonie de remise des diplômes" 
+                         class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                </div>
+               
+                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                    <span class="text-white font-medium bg-black/50 px-4 py-2 rounded-lg">Voir en grand</span>
+                </div>
+            </div>
+            
+            <!-- Image 2 -->
+            <div class="gallery-item group relative overflow-hidden rounded-xl shadow-lg card-hover fade-in">
+                <div class="h-64 w-full">
+                    <img src="image3.jpeg" alt="Laboratoires modernes" 
+                         class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                </div>
+               
+                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                    <span class="text-white font-medium bg-black/50 px-4 py-2 rounded-lg">Voir en grand</span>
+                </div>
+            </div>
+            
+            <!-- Image 3 -->
+            <div class="gallery-item group relative overflow-hidden rounded-xl shadow-lg card-hover fade-in">
+                <div class="h-64 w-full">
+                    <img src="image4.jpeg" alt="Vie étudiante active" 
+                         class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                </div>
+               
+                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                    <span class="text-white font-medium bg-black/50 px-4 py-2 rounded-lg">Voir en grand</span>
+                </div>
+            </div>
+            
+            <!-- Image 4 -->
+            <div class="gallery-item group relative overflow-hidden rounded-xl shadow-lg card-hover fade-in">
+                <div class="h-64 w-full">
+                    <img src="image13.jpeg" alt="Salle informatique" 
+                         class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                </div>
+               
+                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                    <span class="text-white font-medium bg-black/50 px-4 py-2 rounded-lg">Voir en grand</span>
+                </div>
+            </div>
+            
+            <!-- Image 5 -->
+            <div class="gallery-item group relative overflow-hidden rounded-xl shadow-lg card-hover fade-in">
+                <div class="h-64 w-full">
+                    <img src="image10.jpeg" alt="Cours en présentiel" 
+                         class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                </div>
+               
+                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                    <span class="text-white font-medium bg-black/50 px-4 py-2 rounded-lg">Voir en grand</span>
+                </div>
+            </div>
+            
+            <!-- Image 6 -->
+            <div class="gallery-item group relative overflow-hidden rounded-xl shadow-lg card-hover fade-in">
+                <div class="h-64 w-full">
+                    <img src="image8.jpeg" alt="Récompenses et distinctions" 
+                         class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                </div>
+               
+                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                    <span class="text-white font-medium bg-black/50 px-4 py-2 rounded-lg">Voir en grand</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Galerie supplémentaire (cachée par défaut) -->
+        <div id="moreGallery" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-10">
+            <!-- Images 7-12 -->
+            <div class="gallery-item group relative overflow-hidden rounded-xl shadow-lg card-hover">
+                <div class="h-64 w-full">
+                    <img src="galerie7.jpeg" alt="Stages en entreprise" 
+                         class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                </div>
+                <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex items-end p-4">
+                    <h3 class="text-white text-lg font-bold">Stages en entreprise</h3>
+                </div>
+                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                    <span class="text-white font-medium bg-black/50 px-4 py-2 rounded-lg">Voir en grand</span>
+                </div>
+            </div>
+            
+            <div class="gallery-item group relative overflow-hidden rounded-xl shadow-lg card-hover">
+                <div class="h-64 w-full">
+                    <img src="galerie8.jpeg" alt="Recherche appliquée" 
+                         class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                </div>
+                <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex items-end p-4">
+                    <h3 class="text-white text-lg font-bold">Recherche appliquée</h3>
+                </div>
+                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                    <span class="text-white font-medium bg-black/50 px-4 py-2 rounded-lg">Voir en grand</span>
+                </div>
+            </div>
+            
+            <div class="gallery-item group relative overflow-hidden rounded-xl shadow-lg card-hover">
+                <div class="h-64 w-full">
+                    <img src="galerie9.jpeg" alt="Partenariats" 
+                         class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                </div>
+                <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex items-end p-4">
+                    <h3 class="text-white text-lg font-bold">Partenariats</h3>
+                </div>
+                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                    <span class="text-white font-medium bg-black/50 px-4 py-2 rounded-lg">Voir en grand</span>
+                </div>
+            </div>
+            
+            <div class="gallery-item group relative overflow-hidden rounded-xl shadow-lg card-hover">
+                <div class="h-64 w-full">
+                    <img src="galerie10.jpeg" alt="Bibliothèque" 
+                         class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                </div>
+                <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex items-end p-4">
+                    <h3 class="text-white text-lg font-bold">Bibliothèque moderne</h3>
+                </div>
+                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                    <span class="text-white font-medium bg-black/50 px-4 py-2 rounded-lg">Voir en grand</span>
+                </div>
+            </div>
+            
+            <div class="gallery-item group relative overflow-hidden rounded-xl shadow-lg card-hover">
+                <div class="h-64 w-full">
+                    <img src="galerie11.jpeg" alt="Ateliers pratiques" 
+                         class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                </div>
+                <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex items-end p-4">
+                    <h3 class="text-white text-lg font-bold">Ateliers pratiques</h3>
+                </div>
+                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                    <span class="text-white font-medium bg-black/50 px-4 py-2 rounded-lg">Voir en grand</span>
+                </div>
+            </div>
+            
+            <div class="gallery-item group relative overflow-hidden rounded-xl shadow-lg card-hover">
+                <div class="h-64 w-full">
+                    <img src="galerie12.jpeg" alt="Campus extérieur" 
+                         class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                </div>
+                <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex items-end p-4">
+                    <h3 class="text-white text-lg font-bold">Campus extérieur</h3>
+                </div>
+                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                    <span class="text-white font-medium bg-black/50 px-4 py-2 rounded-lg">Voir en grand</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Bouton Voir plus / Voir moins -->
+        <div class="text-center hidden fade-in">
+            <button id="toggleGallery" class="bg-blue-600 text-white px-8 py-3 rounded-lg font-medium hover:bg-blue-700 transition shadow-md inline-flex items-center">
+                Voir plus de réalisations
+                <i class="fas fa-chevron-down ml-2"></i>
+            </button>
+        </div>
+        
+        <!-- Modal pour afficher les images en grand -->
+        <div id="imageModal" class="fixed inset-0 bg-black/90 z-[100] hidden items-center justify-center p-4">
+            <div class="relative max-w-4xl w-full">
+                <button id="closeModal" class="absolute -top-12 right-0 text-white text-3xl hover:text-blue-300 z-10">
+                    <i class="fas fa-times"></i>
+                </button>
+                <div id="modalImage" class="rounded-lg overflow-hidden bg-black">
+                    <img id="modalImg" src="" alt="" class="w-full max-h-[70vh] object-contain">
+                </div>
+                <div class="flex justify-between items-center mt-4 text-white">
+                    <button id="prevImage" class="flex items-center text-white hover:text-blue-300 px-4 py-2 rounded-lg hover:bg-white/10 transition">
+                        <i class="fas fa-chevron-left mr-2"></i> Précédent
+                    </button>
+                    <p id="imageTitle" class="text-lg font-medium text-center px-4">Titre de l'image</p>
+                    <button id="nextImage" class="flex items-center text-white hover:text-blue-300 px-4 py-2 rounded-lg hover:bg-white/10 transition">
+                        Suivant <i class="fas fa-chevron-right ml-2"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+        
+        <!-- Section Contact -->
+        <section id="contact" class="py-16 bg-unovi-blue text-white">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12 section-animate">
+                    <h2 class="text-3xl md:text-4xl font-serif font-bold mb-4">Contactez-nous</h2>
+                    <div class="w-24 h-1 bg-unovi-gold mx-auto mb-6"></div>
+                    <p class="text-xl opacity-90 max-w-3xl mx-auto">Pour plus d'informations sur nos programmes, nos conditions d'admission ou toute autre question.</p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-12">
+                    <div class="section-animate">
+                        <h3 class="text-2xl font-bold mb-6">Informations de contact</h3>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-unovi-gold/20 rounded-full flex items-center justify-center mr-4">
+                                    <i class="fas fa-map-marker-alt text-unovi-gold"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-bold mb-1">Adresse</h4>
+                                    <p class="opacity-90">Avenue des Dattes<br>Port-au-Prince, Haïti</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-unovi-gold/20 rounded-full flex items-center justify-center mr-4">
+                                    <i class="fas fa-phone text-unovi-gold"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-bold mb-1">Téléphone</h4>
+                                    <p class="opacity-90">+509 4219 1680</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-unovi-gold/20 rounded-full flex items-center justify-center mr-4">
+                                    <i class="fas fa-envelope text-unovi-gold"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-bold mb-1">Email</h4>
+                                    <p class="opacity-90">josephdave43@gmail.com</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-10">
+                            <h4 class="text-lg font-bold mb-4">Suivez-nous</h4>
+                            <div class="flex space-x-4">
+                                <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-unovi-gold transition-colors">
+                                    <i class="fab fa-facebook-f"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-unovi-gold transition-colors">
+                                    <i class="fab fa-twitter"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-unovi-gold transition-colors">
+                                    <i class="fab fa-linkedin-in"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-unovi-gold transition-colors">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="section-animate">
+                        <h3 class="text-2xl font-bold mb-6">Envoyez-nous un message</h3>
+                        
+                        <form class="space-y-6">
+                            <div>
+                                <label for="name" class="block mb-2 font-medium">Nom complet</label>
+                                <input type="text" id="name" class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-unovi-gold">
+                            </div>
+                            
+                            <div>
+                                <label for="email" class="block mb-2 font-medium">Adresse email</label>
+                                <input type="email" id="email" class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-unovi-gold">
+                            </div>
+                            
+                            <div>
+                                <label for="message" class="block mb-2 font-medium">Message</label>
+                                <textarea id="message" rows="5" class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-unovi-gold"></textarea>
+                            </div>
+                            
+                            <button type="submit" class="bg-unovi-gold text-unovi-blue font-bold px-8 py-3 rounded-lg hover:bg-opacity-90 transition-colors shadow-lg w-full">Envoyer le message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Footer -->
+        <footer class="bg-unovi-dark text-white py-10">
+            <div class="container mx-auto px-4">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <div class="mb-6 md:mb-0">
+                        <div class="flex items-center space-x-2 mb-4">
+                            <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center">
+<img src="logounovi.png" alt="Welcome" class="full-img">                              </div>
+                            <div>
+                                <h3 class="text-xl font-bold">UNOVI</h3>
+                                <p class="text-xs text-gray-400">Université de la Nouvelle Vision Internationale</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-400 max-w-md">Former des professionnels compétents, responsables et capables d'apporter des solutions pour le développement du pays.</p>
+                    </div>
+                    
+                    <div class="text-center md:text-right">
+                        <p class="text-gray-400 mb-2">© 2025 UNOVI. Tous droits réservés.</p>
+                        <p class="text-sm text-gray-500">Projet de l'UNOVI - Briefing du 08/12/2025</p>
+                    </div>
+                </div>
+                
+                <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-500 text-sm">
+                    <p>Ce site a été développé conformément au brief client avec une stack technique moderne (HTML, TailwindCSS, Anime.js).</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+    
+    <!-- Scripts JavaScript -->
+    <script>
+        // Animation de la splash screen avec Anime.js
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animation d'entrée de la splash screen
+            anime({
+                targets: '#splashScreen',
+                opacity: [0, 1],
+                duration: 800,
+                easing: 'easeInOutSine'
+            });
+            
+            // Animation des éléments de la splash screen
+            anime({
+                targets: '#splashScreen h1',
+                translateY: [-20, 0],
+                opacity: [0, 1],
+                duration: 1000,
+                delay: 300,
+                easing: 'easeOutCubic'
+            });
+            
+            anime({
+                targets: '#splashScreen p',
+                translateY: [20, 0],
+                opacity: [0, 1],
+                duration: 1000,
+                delay: 500,
+                easing: 'easeOutCubic'
+            });
+            
+            // Disparition de la splash screen après 3 secondes
+            setTimeout(function() {
+                anime({
+                    targets: '#splashScreen',
+                    opacity: 0,
+                    scale: 0.95,
+                    duration: 800,
+                    easing: 'easeInOutSine',
+                    complete: function() {
+                        document.getElementById('splashScreen').style.display = 'none';
+                        document.getElementById('mainSite').classList.remove('hidden');
+                        
+                        // Animation d'entrée du site principal
+                        anime({
+                            targets: '#mainSite',
+                            opacity: [0, 1],
+                            duration: 600,
+                            easing: 'easeInOutSine'
+                        });
+                        
+                        // Animation des sections
+                        animateSections();
+                    }
+                });
+            }, 3000);
+            
+            // Gestion du menu mobile
+            const menuToggle = document.getElementById('menuToggle');
+            const mobileMenu = document.getElementById('mobileMenu');
+            
+            menuToggle.addEventListener('click', function() {
+                if (mobileMenu.classList.contains('menu-hidden')) {
+                    mobileMenu.classList.remove('menu-hidden');
+                    mobileMenu.classList.add('menu-visible');
+                    menuToggle.innerHTML = '<i class="fas fa-times"></i>';
+                } else {
+                    mobileMenu.classList.remove('menu-visible');
+                    mobileMenu.classList.add('menu-hidden');
+                    menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+                }
+            });
+            
+            // Fermer le menu mobile en cliquant sur un lien
+            const mobileLinks = document.querySelectorAll('#mobileMenu a');
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    mobileMenu.classList.remove('menu-visible');
+                    mobileMenu.classList.add('menu-hidden');
+                    menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+                });
+            });
+            
+            // Animation des sections au scroll
+            function animateSections() {
+                const sections = document.querySelectorAll('.section-animate');
+                
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('section-visible');
+                        }
+                    });
+                }, {
+                    threshold: 0.1,
+                    rootMargin: '0px 0px -50px 0px'
+                });
+                
+                sections.forEach(section => {
+                    observer.observe(section);
+                });
+            }
+            
+            // Smooth scroll pour les ancres
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
